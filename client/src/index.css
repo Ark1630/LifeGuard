@@ -1,0 +1,426 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Colors */
+  --bg-darker: #040810;
+  --bg-dark: #08101e;
+  --bg-light-dark: #0e1b2f;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  
+  --neon-blue: #00f0ff;
+  --neon-blue-glow: rgba(0, 240, 255, 0.3);
+  --neon-cyan: #00ffcc;
+  --neon-cyan-glow: rgba(0, 255, 204, 0.25);
+  --medical-green: #10b981;
+  --medical-green-glow: rgba(16, 185, 129, 0.25);
+  --warning-amber: #f59e0b;
+  --warning-amber-glow: rgba(245, 158, 11, 0.25);
+  --critical-red: #ef4444;
+  --critical-red-glow: rgba(239, 68, 68, 0.35);
+  
+  /* Glassmorphism settings */
+  --glass-bg: rgba(13, 27, 45, 0.45);
+  --glass-border: rgba(0, 240, 255, 0.08);
+  --glass-border-hover: rgba(0, 240, 255, 0.2);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --glass-blur: blur(12px);
+
+  /* Fonts */
+  --font-main: 'Outfit', sans-serif;
+  --font-medical: 'Orbitron', sans-serif;
+  
+  /* Transition settings */
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Global Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-darker);
+  color: var(--text-primary);
+  font-family: var(--font-main);
+  overflow-x: hidden;
+  height: 100vh;
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(0, 240, 255, 0.03) 0%, transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.03) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(8, 16, 30, 1) 0%, rgba(4, 8, 16, 1) 100%);
+  background-attachment: fixed;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-darker);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 240, 255, 0.15);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neon-blue);
+  box-shadow: 0 0 8px var(--neon-blue);
+}
+
+/* Typography elements */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.medical-font {
+  font-family: var(--font-medical);
+}
+
+/* Glassmorphism Cards */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  box-shadow: var(--glass-shadow);
+  padding: 1.5rem;
+  transition: var(--transition-smooth);
+}
+
+.glass-card:hover {
+  border-color: var(--glass-border-hover);
+  box-shadow: 0 8px 32px 0 rgba(0, 240, 255, 0.05);
+}
+
+/* Glowing Neon Elements */
+.glow-blue {
+  box-shadow: 0 0 15px var(--neon-blue-glow);
+  border-color: rgba(0, 240, 255, 0.3) !important;
+}
+.glow-green {
+  box-shadow: 0 0 15px var(--medical-green-glow);
+  border-color: rgba(16, 185, 129, 0.3) !important;
+}
+.glow-red {
+  box-shadow: 0 0 15px var(--critical-red-glow);
+  border-color: rgba(239, 68, 68, 0.4) !important;
+}
+
+/* Text glow colors */
+.text-glow-blue {
+  text-shadow: 0 0 8px var(--neon-blue-glow);
+}
+.text-glow-green {
+  text-shadow: 0 0 8px var(--medical-green-glow);
+}
+.text-glow-red {
+  text-shadow: 0 0 10px var(--critical-red-glow);
+}
+
+/* Badges and indicators */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.badge-normal {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--neon-cyan);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.badge-warning {
+  background: rgba(245, 158, 11, 0.1);
+  color: var(--warning-amber);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.badge-critical {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--critical-red);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  animation: pulse-border 2s infinite;
+}
+
+/* Heartbeat Indicator Animation */
+.heart-pulse {
+  display: inline-block;
+  animation: pulse 1s infinite alternate;
+}
+
+/* Keyframe Animations */
+@keyframes pulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1.15);
+    opacity: 1;
+    text-shadow: 0 0 12px var(--neon-blue);
+  }
+}
+
+@keyframes pulse-border {
+  0% {
+    border-color: rgba(239, 68, 68, 0.3);
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+  }
+  70% {
+    border-color: rgba(239, 68, 68, 0.8);
+    box-shadow: 0 0 0 6px rgba(239, 68, 68, 0);
+  }
+  100% {
+    border-color: rgba(239, 68, 68, 0.3);
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+
+/* Grid & Layout Utilities */
+.app-container {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.app-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.main-view {
+  flex: 1;
+  padding: 1.5rem;
+  overflow-y: auto;
+}
+
+/* Landing Page Specific style */
+.landing-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+  align-items: center;
+  padding: 2rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+@media (max-width: 968px) {
+  .landing-grid {
+    grid-template-columns: 1fr;
+    padding: 2rem;
+    text-align: center;
+  }
+}
+
+.landing-left {
+  z-index: 10;
+}
+
+.landing-right {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+}
+
+/* ECG Line Animation for Landing Page Hero */
+.ecg-svg-path {
+  stroke: var(--neon-blue);
+  stroke-width: 3;
+  stroke-dasharray: 2000;
+  stroke-dashoffset: 2000;
+  animation: draw-ecg 4s linear infinite;
+  filter: drop-shadow(0px 0px 8px var(--neon-blue));
+}
+
+@keyframes draw-ecg {
+  0% {
+    stroke-dashoffset: 2000;
+  }
+  50% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -2000;
+  }
+}
+
+/* Animated heartbeat point */
+.ecg-dot {
+  fill: var(--neon-cyan);
+  animation: move-dot 4s linear infinite;
+  filter: drop-shadow(0px 0px 10px var(--neon-cyan));
+}
+
+/* Glowing particle animation container */
+.particles-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.particle {
+  position: absolute;
+  background: var(--neon-blue);
+  border-radius: 50%;
+  filter: blur(1px);
+  animation: float-up var(--duration) ease-in-out infinite;
+  bottom: -20px;
+  opacity: var(--opacity);
+  width: var(--size);
+  height: var(--size);
+  left: var(--left);
+}
+
+@keyframes float-up {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0;
+  }
+  30% {
+    opacity: var(--opacity);
+  }
+  90% {
+    opacity: 0.1;
+  }
+  100% {
+    transform: translateY(-110vh) scale(0.5);
+    opacity: 0;
+  }
+}
+
+/* Neon buttons */
+.btn-neon {
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.2) 0%, rgba(0, 255, 204, 0.2) 100%);
+  border: 1px solid var(--neon-blue);
+  color: var(--text-primary);
+  font-family: var(--font-main);
+  font-weight: 600;
+  padding: 0.75rem 2rem;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 0 10px var(--neon-blue-glow);
+  transition: var(--transition-smooth);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-neon:hover {
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.5) 0%, rgba(0, 255, 204, 0.5) 100%);
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.6), inset 0 0 8px rgba(255,255,255,0.2);
+  transform: translateY(-2px);
+  border-color: var(--neon-cyan);
+}
+
+.btn-neon:active {
+  transform: translateY(1px);
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: var(--text-secondary);
+  padding: 0.75rem 2rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  font-weight: 500;
+}
+
+.btn-secondary:hover {
+  border-color: var(--text-primary);
+  color: var(--text-primary);
+  background: rgba(255,255,255,0.05);
+}
+
+/* Hologram AI Brain effect styles */
+.holo-container {
+  position: relative;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 240, 255, 0.05) 0%, transparent 70%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.holo-circle {
+  position: absolute;
+  border: 1px dashed rgba(0, 240, 255, 0.25);
+  border-radius: 50%;
+  animation: rotate-circle var(--duration) linear infinite;
+  width: var(--size);
+  height: var(--size);
+}
+
+.holo-circle-rev {
+  position: absolute;
+  border: 1px dotted rgba(0, 255, 204, 0.25);
+  border-radius: 50%;
+  animation: rotate-circle-rev var(--duration) linear infinite;
+  width: var(--size);
+  height: var(--size);
+}
+
+@keyframes rotate-circle {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes rotate-circle-rev {
+  0% { transform: rotate(360deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.holo-core {
+  z-index: 10;
+  width: 200px;
+  height: 200px;
+  filter: drop-shadow(0 0 20px var(--neon-blue));
+  animation: float-holo 4s ease-in-out infinite;
+}
+
+@keyframes float-holo {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-10px) scale(1.03); }
+}
+
+/* Loading skeletons */
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-light-dark) 25%, rgba(0, 240, 255, 0.05) 50%, var(--bg-light-dark) 75%);
+  background-size: 200% 100%;
+  animation: loading-skeleton 1.5s infinite;
+  border-radius: 4px;
+}
+
+@keyframes loading-skeleton {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}

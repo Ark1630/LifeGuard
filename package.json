@@ -1,0 +1,7 @@
+{
+  "name": "lifeguard-ai-system",
+  "private": true,
+  "scripts": {
+    "dev": "node dev-runner.js"
+  }
+}
